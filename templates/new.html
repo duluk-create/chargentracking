@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <title>Neue Charge</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+  <body class="bg-light">
+    <div class="container mt-4">
+      <h1 class="mb-4">➕ Neue Charge</h1>
+      <form method="POST" enctype="multipart/form-data">
+        <div class="mb-3">
+          <label for="datum" class="form-label">Datum</label>
+          <input type="text" name="datum" class="form-control" value="{{ today }}" placeholder="TT.MM.JJJJ">
+        </div>
+
+        <div class="mb-3">
+          <label for="typ" class="form-label">Typ</label>
+          <select id="typ" name="typ" class="form-select">
+            <option>Körnerbrut</option>
+            <option>Hauptsubstrat</option>
+            <option>Flüssigmyzel</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="pilzart" class="form-label">Pilzart</label>
+          <select id="pilzart" name="pilzart" class="form-control">
+            <option>Austernseitling</option>
+            <option>Blauer Austernseitling</option>
+            <option>Zitronenseitling</option>
+            <option>Rosenseitling</option>
+            <option>Black King Oyster</option>
+            <option>Shiitake</option>
+            <option>Igelstachelbart</option>           
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="behaelter" class="form-label">Behälter</label>
+          <select id="behaelter" name="behaelter" class="form-select">
+            <option>Beutel</option>
+            <option>Glas</option>
+            <option>Eimer</option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="sterilitaet" class="form-label">Sterilität</label>
+          <select id="sterilitaet" name="sterilitaet" class="form-select">
+            <option>steril</option>
+            <option>nicht steril</option>
+            <option>pasteurisiert</option>
+          </select>
+        </div>
+
+<div class="mb-3">
+  <label for="anzahl" class="form-label">Anzahl Chargen</label>
+  <input type="number" id="anzahl" name="anzahl" class="form-control" min="1" value="1">
+</div>
+
+        <div class="mb-3">
+          <label for="ausgangsmaterial" class="form-label">Ausgangsmaterial</label>
+          <input type="text" id="ausgangsmaterial" name="ausgangsmaterial" class="form-control" placeholder="z. B. Weizen, Popcorn ...">
+        </div>
+
+        <div class="mb-3">
+          <label for="beimpft" class="form-label">Beimpft</label>
+          <input id="beimpft" name="beimpft" class="form-control" placeholder="z. B. 10ml Austernseitling ...">
+        </div>
+
+        <div class="mb-3">
+          <label for="status" class="form-label">Status</label>
+          <input type="text" id="status" name="status" class="form-control" placeholder="z. B. in Bearbeitung, fertig ...">
+        </div>
+
+        <div class="mb-3">
+          <label for="notiz" class="form-label">Notiz</label>
+          <textarea id="notiz" name="notiz" class="form-control" rows="3" placeholder="Weitere Informationen..."></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label for="bilder" class="form-label">Bilder hochladen</label>
+          <input type="file" id="bilder" name="bilder" multiple class="form-control">
+        </div>
+
+        <button type="submit" class="btn btn-success">Speichern</button>
+        <a href="{{ url_for('index') }}" class="btn btn-secondary ms-2">Zurück</a>
+      </form>
+    </div>
+  </body>
+</html>

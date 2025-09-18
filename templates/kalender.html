@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalender</title>
+    <link href='https://gist.githubusercontent.com/raul782/4409451/raw/c89a7d47f93214c5e1dc8c798ded3fe00bc7c915/bootstrap-fullcalendar.css' rel='stylesheet' />
+    <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8'></script>
+    <style>
+        body { margin: 40px; font-family: Arial; }
+        #calendar { max-width: 900px; margin: auto; }
+    </style>
+</head>
+<body>
+    <h1>Kalenderansicht der Chargen</h1>
+    <div id='calendar'></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            let calendarEl = document.getElementById('calendar');
+            let calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'de',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,listWeek'
+                },
+                events: '/api/kalender-events'
+            });
+            calendar.render();
+        });
+    </script>
+</body>
+</html>

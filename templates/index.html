@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <title>Chargenübersicht</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  </head>
+    <div class="container mt-4">
+      <h1 class="mb-4">🧪 Chargenübersicht</h1>
+      <a href="{{ url_for('new_charge') }}" class="btn btn-primary mb-3">➕ Neue Charge</a>
+      <form action="{{ url_for('import_zip') }}" method="post" enctype="multipart/form-data" class="mb-4">
+  <input type="file" name="file" accept=".zip">
+  <button type="submit" class="btn btn-primary">ZIP importieren</button>
+  <a href="{{ url_for('export_zip') }}" class="btn btn-primary btn-success">ZIP Exportieren</a>
+  <a href="{{ url_for('kalender') }}">📅 Kalender</a>
+</form>
+<form method="get" action="{{ url_for('index') }}" class="mb-3" style="display: flex; gap: 0.5rem;">
+    <input type="text" name="q" placeholder="Suche..." class="form-control" value="{{ request.args.get('q', '') }}">
+</form>
+  <body class="bg-light">
+    <div class="card mt-4 p-3">
+  <h5>Labels für Bereich drucken</h5>
+  <form method="POST" action="{{ url_for('bulk_print') }}">
+    <div class="row g-2">
+      <div class="col">
+        <input type="number" name="start_id" class="form-control" placeholder="Start-ID" required>
+      </div>
+      <div class="col">
+        <input type="number" name="end_id" class="form-control" placeholder="End-ID" required>
+      </div>
+      <div class="col">
+        <button type="submit" class="btn btn-primary">Drucken</button>
+      </div>
+    </div>
+  </form>
+</div>
+<table class="table table-striped table-bordered">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Chargencode</th> <!-- NEU -->
+      <th>Datum</th>
+      <th>Typ</th>
+      <th>Status</th>
+      <th>Aktionen</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for charge in chargen %}
+    <tr>
+      <td>{{ charge.id }}</td>
+      <td>{{ charge.chargencode }}</td> <!-- ODER: charge.charge_id -->
+      <td>{{ charge.datum.strftime('%d.%m.%Y') }}</td>
+      <td>{{ charge.typ }}</td>
+      <td>{{ charge.status }}</td>
+      <td>
+        <a href="{{ url_for('charge_detail', id=charge.id) }}" class="btn btn-sm btn-info">Details</a>
+        <a href="{{ url_for('edit_charge', id=charge.id) }}" class="btn btn-sm btn-warning">Bearbeiten</a>
+        <form action="{{ url_for('delete_charge', id=charge.id) }}" method="post" style="display:inline;">
+          <button class="btn btn-sm btn-danger" onclick="return confirm('Charge wirklich löschen?');">Löschen</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+    </div>
+  </body>
+</html>

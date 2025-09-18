@@ -1,0 +1,17 @@
+<!-- templates/import.html -->
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <title>ZIP-Import</title>
+</head>
+<body>
+    <h1>ZIP-Import</h1>
+    <form action="{{ url_for('import_zip') }}" method="post" enctype="multipart/form-data">
+        <label for="file">ZIP-Datei auswählen:</label>
+        <input type="file" name="file" accept=".zip" required>
+        <button type="submit">Importieren</button>
+    </form>
+    <p><a href="{{ url_for('index') }}">Zurück</a></p>
+</body>
+</html>
